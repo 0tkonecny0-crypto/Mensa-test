@@ -671,7 +671,7 @@ export function App() {
                           <MatrixCellSvg cell={item.puzzle.options[item.selectedIndex]} />
                         </div>
                       ) : (
-                        <div className="mini-cell">{t.unanswered}</div>
+                        <div className="review-choice-svg unanswered-box">{t.unanswered}</div>
                       )}
                     </div>
 

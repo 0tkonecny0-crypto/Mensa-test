@@ -655,3 +655,139 @@ select:focus-visible {
   justify-content: center;
   text-align: center;
 }
+
+/* Touch & Mobile Responsiveness */
+button,
+select {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (hover: none) {
+  .option-btn:hover:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.option-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 10px 12px 24px;
+  }
+
+  .top-bar {
+    padding-bottom: 10px;
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+
+  .controls-row {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .segmented button,
+  .lang-btn,
+  .focus-select {
+    min-height: 34px;
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .stats-bar {
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .stats-group {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .exam-hud {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .exam-nav-pill {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .puzzle-main {
+    margin-top: 14px;
+  }
+
+  .matrix-grid {
+    max-width: min(350px, 100%);
+    gap: 6px;
+  }
+
+  .matrix-cell.question-mark {
+    font-size: 36px;
+  }
+
+  .puzzle-divider {
+    margin: 14px 0;
+  }
+
+  .options-grid {
+    gap: 6px;
+  }
+
+  .options-grid.cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .options-grid.cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .options-grid.cols-8 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .option-label {
+    font-size: 12px;
+    padding: 3px 0;
+  }
+
+  .feedback-panel {
+    margin-top: 14px;
+    padding: 12px;
+  }
+
+  .feedback-header {
+    flex-wrap: wrap;
+  }
+
+  .next-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  .summary-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .options-grid.cols-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

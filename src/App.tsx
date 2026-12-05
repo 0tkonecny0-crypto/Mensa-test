@@ -41,11 +41,15 @@ function formatTimeMMSS(totalSec: number): string {
 function getGithubExeDownloadUrl(): string | null {
   if (typeof window === 'undefined') return null;
   const host = window.location.hostname;
-  if (!host.endsWith('.github.io')) return null;
-  const owner = host.split('.')[0];
-  const repo = window.location.pathname.split('/').filter(Boolean)[0];
-  if (!owner || !repo) return null;
-  return `https://github.com/${owner}/${repo}/releases/latest/download/RavenMatricesTrainer.exe`;
+  if (host === 'localhost' || host === '127.0.0.1') return null;
+  if (host.endsWith('.github.io')) {
+    const owner = host.split('.')[0];
+    const repo = window.location.pathname.split('/').filter(Boolean)[0];
+    if (owner && repo) {
+      return `https://github.com/${owner}/${repo}/releases/latest/download/RavenMatricesTrainer.exe`;
+    }
+  }
+  return 'https://github.com/0tkonecny0-crypto/Mensa-test/releases/latest/download/RavenMatricesTrainer.exe';
 }
 
 function buildExamPuzzles(optionCount: OptionCount): Puzzle[] {
@@ -404,13 +408,22 @@ export function App() {
           </div>
 
           {/* Language Toggle */}
-          <button
-            type="button"
-            className="lang-btn"
-            onClick={() => setLang((prev) => (prev === 'cs' ? 'en' : 'cs'))}
-          >
-            {t.langToggle}
-          </button>
+          <div className="segmented" role="group" aria-label="Language">
+            <button
+              type="button"
+              className={lang === 'cs' ? 'active' : ''}
+              onClick={() => setLang('cs')}
+            >
+              CZ
+            </button>
+            <button
+              type="button"
+              className={lang === 'en' ? 'active' : ''}
+              onClick={() => setLang('en')}
+            >
+              EN
+            </button>
+          </div>
 
           {/* Download .exe (hidden when already running in Electron) */}
           {!navigator.userAgent.toLowerCase().includes('electron') && (
